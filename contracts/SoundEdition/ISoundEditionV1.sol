@@ -3,6 +3,8 @@
 pragma solidity ^0.8.15;
 
 import "chiru-labs/ERC721A-Upgradeable/interfaces/IERC721AUpgradeable.sol";
+import "openzeppelin-upgradeable/access/OwnableUpgradeable.sol";
+import "../modules/Metadata/IMetadataModule.sol";
 
 /*
                  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                
@@ -36,6 +38,9 @@ interface ISoundEditionV1 is IERC721AUpgradeable {
     function initialize(
         address _owner,
         string memory _name,
-        string memory _symbol
+        string memory _symbol,
+        IMetadataModule _metadataModule,
+        string memory baseURI_,
+        string memory _contractURI
     ) external;
 }
